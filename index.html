@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alimzy — Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  /* ── Reset & Base ─────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #22C55E;
+    --green-dark: #16A34A;
+    --green-dim: rgba(34,197,94,0.12);
+    --bg: #0E0E0E;
+    --bg2: #141414;
+    --bg3: #1A1A1A;
+    --bg4: #222222;
+    --text: #F5F5F5;
+    --muted: #9CA3AF;
+    --border: rgba(255,255,255,0.08);
+    --nav-h: 64px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Typography ───────────────────────────────────── */
+  .font-satoshi { font-family: 'Roboto', sans-serif; font-weight: 900; letter-spacing: -0.03em; }
+  .font-inter   { font-family: 'Inter', sans-serif; }
+  .font-mono    { font-family: 'JetBrains Mono', monospace; }
+  code, .tag { font-family: 'JetBrains Mono', monospace; }
+
+  /* ── Layout helpers ───────────────────────────────── */
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 96px 0; }
+
+  /* ── Navbar ───────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    background: rgba(14,14,14,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 0 2rem;
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px; font-weight: 500;
+    color: var(--text); text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-social { display: flex; gap: 1rem; }
+  .nav-social a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: color 0.2s;
+  }
+  .nav-social a:hover { color: var(--green); }
+
+  /* ── Hero ─────────────────────────────────────────── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: var(--nav-h);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 4rem; align-items: center;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: var(--green);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 32px; height: 1px; background: var(--green);
+  }
+  .hero-name {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 900;
+    font-size: clamp(42px, 6vw, 72px);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .hero-name .accent { color: var(--green); }
+  .hero-tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px; font-weight: 400;
+    color: var(--muted); line-height: 1.75;
+    max-width: 520px; margin-bottom: 2.5rem;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; font-weight: 600;
+    background: var(--green); color: #000;
+    padding: 14px 28px; border-radius: 6px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; font-weight: 500;
+    background: transparent; color: var(--text);
+    padding: 14px 28px; border-radius: 6px;
+    text-decoration: none; border: 1px solid var(--border);
+    cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-1px); }
+  /* Photo bubble */
+  .hero-photo {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .photo-ring {
+    width: 340px; height: 340px; border-radius: 50%;
+    border: 2px solid var(--green);
+    padding: 6px;
+    position: relative;
+  }
+  .photo-ring::after {
+    content: '';
+    position: absolute; inset: -12px; border-radius: 50%;
+    border: 1px solid rgba(34,197,94,0.2);
+  }
+  .photo-inner {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .photo-placeholder {
+    font-size: 80px; opacity: 0.25;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+  }
+  /* Floating badge */
+  .hero-badge {
+    position: absolute; bottom: 24px; right: -20px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 16px;
+    font-family: 'Inter', sans-serif; font-size: 13px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* ── "Worked with / Tech Stack" strip ─────────────── */
+  .strip {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+  }
+  .strip-label {
+    font-family: 'Inter', sans-serif; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin-bottom: 1.5rem;
+  }
+  .strip-logos {
+    display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;
+  }
+  .strip-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    color: var(--muted);
+    background: var(--bg3);
+    padding: 8px 18px; border-radius: 100px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .strip-pill:hover { color: var(--text); border-color: var(--green); }
+
+  /* ── About ────────────────────────────────────────── */
+  #about { background: var(--bg2); }
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--green); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before { content: '//'; opacity: 0.5; }
+  .section-title {
+    font-family: 'Roboto', sans-serif; font-weight: 900;
+    font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em;
+    line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p {
+    font-family: 'Inter', sans-serif; font-size: 16px;
+    color: var(--muted); line-height: 1.8; margin-bottom: 1rem;
+  }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .stat-box {
+    background: var(--bg3); padding: 2rem;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .stat-num {
+    font-family: 'Roboto', sans-serif; font-weight: 900;
+    font-size: 40px; color: var(--green); letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-family: 'Inter', sans-serif; font-size: 13px; color: var(--muted);
+  }
+
+  /* ── Skills ───────────────────────────────────────── */
+  #skills {}
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .skill-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--green); transform: translateY(-3px); }
+  .skill-icon { font-size: 28px; margin-bottom: 1rem; }
+  .skill-category {
+    font-family: 'Roboto', sans-serif; font-weight: 700;
+    font-size: 15px; color: var(--text); margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12px; font-weight: 500;
+    background: var(--bg4); color: var(--muted);
+    padding: 5px 12px; border-radius: 4px;
+    border: 1px solid var(--border);
+    transition: color 0.2s, background 0.2s;
+  }
+  .skill-card:hover .tag { background: var(--green-dim); color: var(--green); border-color: rgba(34,197,94,0.3); }
+
+  /* ── Projects ─────────────────────────────────────── */
+  #projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .project-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--green); transform: translateY(-4px); }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .project-icon {
+    width: 46px; height: 46px; border-radius: 10px;
+    background: var(--green-dim); border: 1px solid rgba(34,197,94,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .project-links { display: flex; gap: 12px; }
+  .project-links a {
+    font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500;
+    color: var(--muted); text-decoration: none;
+    padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px;
+    transition: color 0.2s, border-color 0.2s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .project-links a:hover { color: var(--green); border-color: var(--green); }
+  .project-name {
+    font-family: 'Roboto', sans-serif; font-weight: 700;
+    font-size: 18px; color: var(--text); margin-bottom: 0.5rem;
+  }
+  .project-desc {
+    font-family: 'Inter', sans-serif; font-size: 14px;
+    color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 1.5rem;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stack-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--green);
+    background: var(--green-dim); padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── Contact ──────────────────────────────────────── */
+  #contact { text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner .section-title { margin-bottom: 1rem; }
+  .contact-sub {
+    font-family: 'Inter', sans-serif; font-size: 16px;
+    color: var(--muted); line-height: 1.7; margin-bottom: 2.5rem;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500;
+    color: var(--muted); text-decoration: none;
+    padding: 12px 22px; border: 1px solid var(--border); border-radius: 8px;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .contact-link:hover { color: var(--green); border-color: var(--green); background: var(--green-dim); }
+
+  /* ── Footer ───────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  footer p {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--muted);
+  }
+  footer span { color: var(--green); }
+
+  /* ── Scroll animations ────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-cta { justify-content: center; }
+    .hero-photo { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .nav-links { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Navbar ────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#home">alimzy<span>.dev</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Get In Touch</a></li>
+    </ul>
+    <div class="nav-social">
+      <a href="https://github.com/Alimzy" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/salami-al-ameen-5a3676348" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ──────────────────────────────────────────── -->
+<section id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow">Software Engineer</p>
+        <h1 class="hero-name font-satoshi">
+          Salami<br>
+          Al-Ameen<br>
+          <span class="accent">Oluwatosin</span>
+        </h1>
+        <p class="hero-tagline font-inter">
+          I build software that works. Full-stack engineer with a sharp eye for frontend 
+experience and a solid grip on backend architecture. Java, Spring Boot, Python, django, JavaScript, React.
+
+Lagos-made, world-ready.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">View Projects →</a>
+          <a href="#contact" class="btn-secondary">Get In Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <div class="photo-ring">
+          <div class="photo-inner">
+           
+ <img src="images/photo.jpeg" alt="Alimzy" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />          
+          </div>
+        </div>
+        <div class="hero-badge">
+          <div class="badge-dot"></div>
+          <span class="font-inter" style="font-size:13px;color:var(--muted);">Open to <strong style="color:var(--text);">new roles</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Tech Strip ─────────────────────────────────────── -->
+<div class="strip">
+  <div class="container">
+    <p class="strip-label font-inter">Core Technologies</p>
+    <div class="strip-logos">
+      <span class="strip-pill">Java</span>
+      <span class="strip-pill">Spring Boot</span>
+      <span class="strip-pill">Python</span>
+      <span class="strip-pill">FastAPI</span>
+      <span class="strip-pill">django</span>
+      <span class="strip-pill">React</span>
+      <span class="strip-pill">JavaScript</span>
+      <span class="strip-pill">MongoDB</span>
+      <span class="strip-pill">MySQL</span>
+      <span class="strip-pill">Next.js</span>
+      <span class="strip-pill">Git</span>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── About ──────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-tag">About Me</p>
+        <h2 class="section-title">Building things that<br><span style="color:var(--green);">actually work.</span></h2>
+        <p>I'm a <strong>Software Engineering graduate from Semicolon Africa</strong> where I didn't just learn to code — I learned to think in systems. From Java fundamentals to full-stack architecture, every project I've built has been about one thing: making software that actually does what it's supposed to do.</p>
+        <p>I didn't start in tech, curiosity pulled me in, and once I started, I couldn't stop. 
+I've since built across the stack, frontend  with React, 
+backend systems in Spring Boot and Python, databases, APIs, all of it. 
+Not because I had to. Because I genuinely wanted to understand how 
+everything works and build a life doing it.
+        <p>Outside of code, I run, read,referee football on weekends, I love music, and my football take is final: <strong>Lamine Yamal</strong> is the best player in the world right now. Not debatable.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="about-stats">
+          <div class="stat-box">
+            <span class="stat-num">5+</span>
+            <span class="stat-label">Portfolio Projects</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">2</span>
+            <span class="stat-label">Open Source Contributions</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Languages & Runtimes</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Commitment to every project</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Skills ─────────────────────────────────────────── -->
+<section id="skills">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto;" class="reveal">
+      <p class="section-tag" style="justify-content:center;">Technical Skills</p>
+      <h2 class="section-title">What I work with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-category">Backend</div>
+        <div class="skill-tags">
+          <span class="tag">Java</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Flask</span>
+          <span class="tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🖥️</div>
+        <div class="skill-category">Frontend</div>
+        <div class="skill-tags">
+          <span class="tag">React</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">Redux Toolkit</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-category">Databases</div>
+        <div class="skill-tags">
+          <span class="tag">MongoDB</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🛠️</div>
+        <div class="skill-category">Tools & Practices</div>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Maven</span>
+          <span class="tag">Postman</span>
+          <span class="tag">JUnit 5</span>
+          <span class="tag">Linux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Projects ───────────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto;" class="reveal">
+      <p class="section-tag" style="justify-content:center;">Recent Work</p>
+      <h2 class="section-title">Projects I've built</h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">🏨</div>
+          <div class="project-links">
+            <a href="https://github.com/Alimzy/Hotel-Management-App.git" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">Hotel Management System</div>
+        <div class="project-desc">A full-featured hotel backend with role-based access, booking and payment management, layered architecture, and JUnit 5 tests. Built with Spring Boot and MongoDB.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Spring Boot</span>
+          <span class="stack-tag">MongoDB</span>
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">JUnit 5</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">📚</div>
+          <div class="project-links">
+            <a href="https://github.com/Alimzy/student-course-management-system.git" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">Student Course Management API</div>
+        <div class="project-desc">A FastAPI-powered REST service for managing students and course enrollments, using Motor for async MongoDB access with clean separation of concerns.</div>
+        <div class="project-stack">
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Motor</span>
+          <span class="stack-tag">MongoDB</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">🛒</div>
+          <div class="project-links">
+            <a href="https://github.com/Alimzy/alimzy_store.git" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">AlimzyStore</div>
+        <div class="project-desc">A modern e-commerce frontend built with React, Vite, Redux Toolkit with RTK Query for server state, and Tailwind CSS for a responsive shopping experience.</div>
+        <div class="project-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Redux Toolkit</span>
+          <span class="stack-tag">Vite</span>
+          <span class="stack-tag">Tailwind CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">🔒</div>
+          <div class="project-links">
+            <a href="https://github.com/Alimzy/focus-lock.git" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">FocusLock</div>
+        <div class="project-desc">A Chrome extension with a companion Python desktop script for Linux that blocks distracting websites during timed focus sessions — built to improve personal productivity.</div>
+        <div class="project-stack">
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">Chrome Extension</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">💰</div>
+          <div class="project-links">
+            <a href="https://github.com/Alimzy/expense-tracker-Flask-.git" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">Peace Expense Tracker</div>
+        <div class="project-desc">A Flask-based expense management API with JWT authentication, Marshmallow for input validation/serialization, and MySQL for persistent storage.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Flask</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">MySQL</span>
+          <span class="stack-tag">JWT</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">🏠</div>
+          <div class="project-links">
+            <a href="https://github.com/Alimzy/EstatePass-repositories.git" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-name">Estate GatePass System</div>
+        <div class="project-desc">A Spring Boot system for managing estate gate access — enabling residents to generate digital gate passes for visitors with security role validation and audit trails.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Spring Boot</span>
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">MongoDB</span>
+          <span class="stack-tag">REST API</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner reveal">
+      <p class="section-tag" style="justify-content:center;">Get In Touch</p>
+      <h2 class="section-title">Let's build something<br><span style="color:var(--green);">together.</span></h2>
+      <p class="contact-sub">I'm currently open to new software engineering roles and freelance opportunities. Whether you have a project, an opportunity, or just want to say hello — my inbox is open.</p>
+      <div class="contact-links">
+        <a href="salamialameen20@gmail.com" class="contact-link">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+          Email Me
+        </a>
+        <a href="https://github.com/Alimzy" target="_blank" rel="noopener" class="contact-link">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/salami-al-ameen-5a3676348" target="_blank" rel="noopener" class="contact-link">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="docs/cv.docx" download class="contact-link">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <p class="font-mono">Designed &amp; built by <span>Alimzy</span> · Lagos, Nigeria · 2025</p>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#22C55E' : '';
+    });
+  });
+</script>
+</body>
+</html>
